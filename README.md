@@ -14,8 +14,8 @@
 
 ![compose diagram](./assets/compose-diagram.png)
 
-The [docker-compose.yaml] creates a setup of ssh clients and one server over different networks.
-With that you can test the expected results:
+The [docker-compose.yaml](./docker-compose.yaml) creates a setup of ssh clients and one server over
+different networks. With that you can test the expected results:
 
 - container outside the same network **can not** ssh into the server
 - container in the same network, but without the knock config **can not** ssh into the server

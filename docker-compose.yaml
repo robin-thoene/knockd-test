@@ -11,6 +11,8 @@ services:
     build:
       context: ./server
       dockerfile: Dockerfile
+    cap_add:
+      - NET_ADMIN
     networks:
       - knockd_test
 
