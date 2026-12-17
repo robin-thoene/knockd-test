@@ -1,0 +1,45 @@
+networks:
+  knockd_test_outer:
+    name: knockd-test-outer-network
+  knockd_test:
+    name: knockd-test-network
+
+services:
+  server:
+    container_name: ssh-server
+    hostname: ssh-server
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    networks:
+      - knockd_test
+
+  client_knock_conf:
+    container_name: ssh-client-knock-conf
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        - CREATE_KNOCK_CONF=true
+    networks:
+      - knockd_test
+
+  client_no_knock_conf:
+    container_name: ssh-client-no-knock-conf
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        - CREATE_KNOCK_CONF=false
+    networks:
+      - knockd_test
+
+  client_no_knock_conf_outside_network:
+    container_name: ssh-client-no-knock-conf-out-net
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        - CREATE_KNOCK_CONF=false
+    networks:
+      - knockd_test_outer
