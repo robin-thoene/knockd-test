@@ -13,6 +13,9 @@ services:
       dockerfile: Dockerfile
     cap_add:
       - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./server/knockd.conf:/etc/knockd.conf:ro
     networks:
       - knockd_test
 
@@ -21,8 +24,10 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
-      args:
-        - CREATE_KNOCK_CONF=true
+    cap_add:
+      - NET_RAW
+    volumes:
+      - ./client/knock.sh:/knock.sh:ro
     networks:
       - knockd_test
 
@@ -31,8 +36,6 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
-      args:
-        - CREATE_KNOCK_CONF=false
     networks:
       - knockd_test
 
@@ -41,7 +44,5 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
-      args:
-        - CREATE_KNOCK_CONF=false
     networks:
       - knockd_test_outer

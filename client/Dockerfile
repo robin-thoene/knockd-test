@@ -1,5 +1,3 @@
 FROM ubuntu:22.04
-ARG CREATE_KNOCK_CONF
-RUN apt-get update &&  apt-get install -y openssh-client vim
+RUN apt-get update &&  apt-get install -y openssh-client vim nmap
 ENTRYPOINT ["sleep", "infinity"]
-
